@@ -5,11 +5,156 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Marks Tracker</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="js/data.js" defer></script>
+    <script src="js/calc.js" defer></script>
+    <script src="js/validate.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-    <h1>Marks Tracker</h1>
-    <p>Welcome to the Marks Tracker application.</p>
-<script src="js/playground.js"></script>
+    <header class="site-header">
+        <h1>Marks Tracker</h1>
+        <p>Record your assessments and see how you are doing.</p>
+    </header>
+
+    <main>
+
+        <!-- SUMMARY -->
+        <section class="panel" aria-labelledby="stats-title">
+            <h2 id="stats-title">Summary</h2>
+
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-value" id="stat-count">0</span>
+                    <span class="stat-label">Records</span>
+                </div>
+
+                <div class="stat">
+                    <span class="stat-value" id="stat-average">0%</span>
+                    <span class="stat-label">Average</span>
+                </div>
+
+                <div class="stat">
+                    <span class="stat-value" id="stat-best">0%</span>
+                    <span class="stat-label">Best Result</span>
+                </div>
+
+                <div class="stat">
+                    <span class="stat-value" id="stat-passed">0</span>
+                    <span class="stat-label">Passed (50%+)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TASK 5: ADD NEW RECORD -->
+        <section class="panel" aria-labelledby="form-title">
+            <h2 id="form-title">Add New Record</h2>
+
+            <form id="record-form" novalidate>
+
+                <div class="field">
+                    <label for="course">Course Code</label>
+                    <input type="text" id="course" placeholder="e.g. CIT331">
+                    <p class="error" id="course-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="type">Assessment Type</label>
+                    <select id="type">
+                        <option value="">Select type</option>
+                        <option value="Quiz">Quiz</option>
+                        <option value="Lab">Lab</option>
+                        <option value="Assignment">Assignment</option>
+                        <option value="Midterm">Midterm</option>
+                        <option value="Final">Final</option>
+                    </select>
+                    <p class="error" id="type-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="obtained">Obtained Marks</label>
+                    <input type="number" id="obtained" min="0" placeholder="e.g. 18">
+                    <p class="error" id="obtained-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="total">Total Marks</label>
+                    <input type="number" id="total" min="1" placeholder="e.g. 20">
+                    <p class="error" id="total-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="date">Assessment Date</label>
+                    <input type="date" id="date">
+                    <p class="error" id="date-error"></p>
+                </div>
+
+                <button type="submit" class="btn">Add Record</button>
+
+            </form>
+
+            <p id="form-message" role="status"></p>
+        </section>
+
+        <!-- TASK 4: RECORDS TABLE -->
+        <section class="panel" aria-labelledby="records-title">
+            <h2 id="records-title">Records</h2>
+
+            <div class="controls">
+
+                <div class="control">
+                    <label for="filter-course">Course</label>
+                    <select id="filter-course">
+                        <option value="all">All courses</option>
+                    </select>
+                </div>
+
+                <div class="control">
+                    <label for="sort-by">Sort By</label>
+                    <select id="sort-by">
+                        <option value="newest">Newest First</option>
+                        <option value="highest">Highest Percentage</option>
+                        <option value="lowest">Lowest Percentage</option>
+                        <option value="course">Course A to Z</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <caption class="sr-only">Assessment records</caption>
+
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Type</th>
+                            <th>Marks</th>
+                            <th>Percent</th>
+                            <th>Grade</th>
+                            <th>Date</th>
+                            <th><span class="sr-only">Actions</span></th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="records-body"></tbody>
+                </table>
+            </div>
+
+            <p id="empty-message" hidden>No records to show.</p>
+        </section>
+
+        <!-- TASK 6: BACKUP AND RESTORE GOES HERE -->
+
+    </main>
+
+    <footer class="site-footer">
+        <p>CIT331 Lab 5 · Fasiha Nadeem · Roll No. 24l-0042</p>
+    </footer>
+
 </body>
 </html>
