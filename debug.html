@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Hunt | Marks Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f3f7f5;
+            color: #172b27;
+        }
+
+        h1 {
+            color: #101d2d;
+        }
+
+        li {
+            margin: 10px 0;
+            font-family: "Courier New", monospace;
+            font-size: 14px;
+        }
+
+        .pass {
+            color: #059669;
+        }
+
+        .fail {
+            color: #dc2626;
+            font-weight: bold;
+        }
+    </style>
+
+    <script src="js/buggy.js" defer></script>
+    <script src="js/harness.js" defer></script>
+</head>
+
+<body>
+    <h1>Bug Hunt</h1>
+    <h2 id="summary"></h2>
+    <ol id="results"></ol>
+</body>
+</html>

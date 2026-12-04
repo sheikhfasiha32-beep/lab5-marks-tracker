@@ -42,3 +42,17 @@ It produced a SyntaxError.
 5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
 
 JSON.stringify converts an object into text, and JSON.parse converts that text back into an object.
+## Task 7: Debugging Log
+
+| Bug | Problem | Fix |
+|---|---|---|
+| 1 | Arrow function did not return a value. | Added return through arrow expression. |
+| 2 | Numbers were sorted alphabetically. | Used numeric sorting with `(a, b) => a - b`. |
+| 3 | 50% was not counted as a pass. | Changed condition to `>= 50`. |
+| 4 | Loop accessed an extra array position. | Changed `<=` to `<`. |
+| 5 | Empty array caused an invalid average. | Added an empty-array check. |
+| 6 | Filter changed IDs instead of comparing them. | Used `!==` for comparison. |
+| 7 | Function returned undefined instead of names. | Used `map()` after `filter()`. |
+| 8 | Original record was modified. | Used object spread to create a copy. |
+| 9 | Invalid JSON caused an error. | Added try/catch and returned an empty array. |
+| 10 | Course code regex accepted extra characters. | Added start and end anchors to the regex. |
